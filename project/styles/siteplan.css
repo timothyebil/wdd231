@@ -1,0 +1,247 @@
+:root {
+    --primary-color: #1B4332;
+    --secondary-color: #D97706;
+    --bg-color: #F9FAF8;
+    --card-bg: #FFFFFF;
+    --text-color: #1F2937;
+    --border-color: #D1D5DB;
+    --heading-font: 'Montserrat', sans-serif;
+    --body-font: 'Open Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 2rem 1rem;
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+header h1 {
+    font-family: var(--heading-font);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.85rem;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 1rem;
+    color: #F3F4F6;
+}
+
+main {
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.plan-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--primary-color);
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.plan-card h2 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+    margin-top: 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--secondary-color);
+    font-size: 1.35rem;
+}
+
+code {
+    background-color: #EEF2EE;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* Color Swatches */
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.swatch {
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.swatch h3 {
+    font-family: var(--heading-font);
+    margin-top: 0;
+    font-size: 1rem;
+}
+
+.primary-swatch {
+    background-color: #1B4332;
+    color: #FFFFFF;
+}
+
+.primary-swatch code {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+}
+
+.secondary-swatch {
+    background-color: #D97706;
+    color: #111827;
+}
+
+.secondary-swatch code {
+    background-color: rgba(255, 255, 255, 0.45);
+    color: #111827;
+}
+
+.bg-swatch {
+    background-color: #F9FAF8;
+    color: #1F2937;
+}
+
+.text-swatch {
+    background-color: #1F2937;
+    color: #FFFFFF;
+}
+
+.text-swatch code {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+}
+
+/* Typography Demos */
+.typo-sample {
+    background-color: var(--bg-color);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.font-heading-demo {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.font-body-demo {
+    font-family: var(--body-font);
+    margin: 0;
+}
+
+/* Black & White HTML Wireframes */
+.wireframe-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.wf-column h3 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.wf-box {
+    background-color: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.wf-mobile {
+    max-width: 280px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.wf-desktop {
+    width: 100%;
+}
+
+.wf-row {
+    border: 1.5px dashed #000000;
+    padding: 0.65rem;
+    text-align: center;
+    background-color: #FAFAFA;
+}
+
+.wf-row p {
+    margin: 0.25rem 0;
+}
+
+.wf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-style: solid;
+    background-color: #EFEFEF;
+    font-weight: bold;
+}
+
+.wf-hero {
+    padding: 1.4rem 0.65rem;
+    background-color: #F4F4F4;
+}
+
+.wf-footer {
+    border-style: solid;
+    background-color: #EFEFEF;
+}
+
+.wf-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.wf-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    margin-top: 2rem;
+    border-top: 4px solid var(--secondary-color);
+}
+
+@media screen and (min-width: 768px) {
+    .wireframe-wrapper {
+        grid-template-columns: 1fr 1.8fr;
+        align-items: start;
+    }
+}

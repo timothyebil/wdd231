@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Plan - Lango Crop &amp; Weather Connect</title>
+    <meta name="description" content="Website project site plan for Lango Crop & Weather Connect, an agricultural hub serving smallholder farmers in Oyam and Northern Uganda.">
+    <meta name="author" content="Timothy Ebil">
+
+    <!-- Google Fonts: Montserrat (Headings) & Open Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/siteplan.css">
+</head>
+<body>
+    <header>
+        <h1>Website Project Site Plan</h1>
+        <p class="subtitle">Lango Crop &amp; Weather Connect | WDD 231 Individual Project Blueprint</p>
+    </header>
+
+    <main>
+        <!-- 1. Site Name -->
+        <section class="plan-card">
+            <h2>1. Site Name</h2>
+            <p><strong>Selected Name:</strong> Lango Crop &amp; Weather Connect</p>
+            <p><strong>Representative Domain:</strong> <code>langocropconnect.org</code></p>
+            <p><strong>Reason for Selection:</strong> This name clearly identifies the platform's geographic focus (Oyam District and the broader Lango sub-region in Northern Uganda) and its two primary functions: regional crop market intelligence and localized weather advisories for smallholder farmers.</p>
+        </section>
+
+        <!-- 2. Site Purpose -->
+        <section class="plan-card">
+            <h2>2. Site Purpose</h2>
+            <p>Lango Crop &amp; Weather Connect provides an accessible digital hub for smallholder farmers, agricultural cooperatives, and produce buyers across Northern Uganda. The three-page web application delivers:</p>
+            <ul>
+                <li><strong>Home &amp; Live Climate Dashboard:</strong> Real-time weather conditions and 3-day forecasts for Oyam fetched via a remote Weather API, paired with seasonal planting advisories.</li>
+                <li><strong>Regional Crop Directory &amp; Market Prices:</strong> A dynamic, filterable catalog of key regional crops (simsim/sesame, sunflower, maize, cassava, and soybeans) loaded from a local JSON dataset with modal popups for planting and post-harvest storage guides.</li>
+                <li><strong>Cooperative Membership &amp; Extension Form:</strong> An interactive registration portal allowing farmers to join local cooperatives, request agronomy workshops, and receive market alerts saved via <code>localStorage</code>.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Scenarios -->
+        <section class="plan-card">
+            <h2>3. Target Audience Scenarios</h2>
+            <ul>
+                <li><strong>Scenario 1:</strong> "What is the rainfall forecast for Oyam over the next three days so I know whether to plant my simsim (sesame) seeds this week?"</li>
+                <li><strong>Scenario 2:</strong> "What are the current farm-gate market prices per kilogram for dried maize and sunflower, and how should I store my harvest to prevent moisture spoilage?"</li>
+                <li><strong>Scenario 3:</strong> "How can I register my farming group with a local cooperative in Oyam to access certified seeds and extension training?"</li>
+            </ul>
+        </section>
+
+        <!-- 4. Color Scheme -->
+        <section class="plan-card">
+            <h2>4. Color Scheme</h2>
+            <p>This palette uses high-contrast tones inspired by fertile farmland and golden harvests, applied exclusively across this site plan document:</p>
+            <div class="color-grid">
+                <div class="swatch primary-swatch">
+                    <h3>Primary: Forest Green</h3>
+                    <p><code>#1B4332</code></p>
+                    <p>Used for the header background, footer background, section headings (H1/H2), and primary buttons.</p>
+                </div>
+                <div class="swatch secondary-swatch">
+                    <h3>Secondary: Harvest Gold</h3>
+                    <p><code>#D97706</code></p>
+                    <p>Used for accent borders, active navigation indicators, call-to-action highlights, and price badges.</p>
+                </div>
+                <div class="swatch bg-swatch">
+                    <h3>Background: Warm Off-White</h3>
+                    <p><code>#F9FAF8</code></p>
+                    <p>Used for the main page background and content containers to ensure clean mobile readability.</p>
+                </div>
+                <div class="swatch text-swatch">
+                    <h3>Body Text: Deep Charcoal</h3>
+                    <p><code>#1F2937</code></p>
+                    <p>Used for all body paragraphs, lists, and form labels for crisp contrast against light surfaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Typography -->
+        <section class="plan-card">
+            <h2>5. Typography</h2>
+            <div class="typo-sample">
+                <h3 class="font-heading-demo">Heading Font: Montserrat (Weights 600, 700)</h3>
+                <p><strong>Usage:</strong> Applied to all site titles, navigation links, card headers (H1–H3), and button labels for clear visual hierarchy.</p>
+            </div>
+            <div class="typo-sample">
+                <p class="font-body-demo"><strong>Body Font: Open Sans (Weights 400, 600)</strong> — Applied to all paragraphs, crop descriptions, weather metrics, and form inputs for legible reading on mobile devices.</p>
+            </div>
+        </section>
+
+        <!-- 6. Wireframes (Black & White HTML Layout Sketches) -->
+        <section class="plan-card">
+            <h2>6. Home Page Wireframes</h2>
+            <p>Black-and-white structural wireframes illustrating the responsive Home Page layout across mobile (320px+) and desktop (768px+) viewports:</p>
+            
+            <div class="wireframe-wrapper">
+                <!-- Mobile Wireframe -->
+                <div class="wf-column">
+                    <h3>Mobile Viewport (Small Screen)</h3>
+                    <div class="wf-box wf-mobile" aria-label="Black and white mobile wireframe diagram">
+                        <div class="wf-row wf-header">
+                            <span>[Logo] Site Title</span>
+                            <span>[☰]</span>
+                        </div>
+                        <div class="wf-row wf-hero">
+                            <p>[Hero Image Banner]</p>
+                            <p>[Headline &amp; CTA Button]</p>
+                        </div>
+                        <div class="wf-row wf-block">
+                            <p>[Live Oyam Weather Card]</p>
+                        </div>
+                        <div class="wf-row wf-block">
+                            <p>[Seasonal Planting Advisory]</p>
+                        </div>
+                        <div class="wf-row wf-block">
+                            <p>[Featured Crop Price Card 1]</p>
+                        </div>
+                        <div class="wf-row wf-block">
+                            <p>[Featured Crop Price Card 2]</p>
+                        </div>
+                        <div class="wf-row wf-footer">
+                            <p>[Footer Contact &amp; Links]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Wireframe -->
+                <div class="wf-column">
+                    <h3>Desktop Viewport (Large Screen)</h3>
+                    <div class="wf-box wf-desktop" aria-label="Black and white desktop wireframe diagram">
+                        <div class="wf-row wf-header">
+                            <span>[Logo] Lango Crop &amp; Weather Connect</span>
+                            <span>[Home] [Crop Directory] [Join]</span>
+                        </div>
+                        <div class="wf-row wf-hero">
+                            <p>[Full-Width Hero Banner with Mission Statement &amp; CTA Button]</p>
+                        </div>
+                        <div class="wf-grid-2">
+                            <div class="wf-row wf-block">
+                                <p>[Live Oyam Weather &amp; 3-Day Forecast]</p>
+                            </div>
+                            <div class="wf-row wf-block">
+                                <p>[Seasonal Planting &amp; Rainfall Advisory]</p>
+                            </div>
+                        </div>
+                        <div class="wf-grid-3">
+                            <div class="wf-row wf-block">
+                                <p>[Simsim Market Card]</p>
+                            </div>
+                            <div class="wf-row wf-block">
+                                <p>[Sunflower Market Card]</p>
+                            </div>
+                            <div class="wf-row wf-block">
+                                <p>[Maize Market Card]</p>
+                            </div>
+                        </div>
+                        <div class="wf-row wf-footer">
+                            <p>[Social Links] | [Copyright &amp; Oyam Office Info] | [Last Modified]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 | Timothy Ebil | Oyam, Uganda | WDD 231 Project Site Plan</p>
+    </footer>
+</body>
+</html>

@@ -1,97 +1,114 @@
-import { attractions } from '../data/discover.mjs';
+import { places } from "../data/discover.mjs";
 
-// 0. Responsive Navigation & Dynamic Footer Dates
-const navToggle = document.querySelector('#navToggle');
-const primaryNav = document.querySelector('#primaryNav');
-const yearNode = document.querySelector('#yearNode');
-const modNode = document.querySelector('#modNode');
+// 1. Mobile Navigation & Footer Metadata
+const navToggle = document.querySelector("#navToggle");
+const primaryNav = document.querySelector("#primaryNav");
 
 if (navToggle && primaryNav) {
-    navToggle.addEventListener('click', () => {
-        const isOpen = primaryNav.classList.toggle('open');
-        navToggle.textContent = isOpen ? '✖' : '☰';
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-    });
+  navToggle.addEventListener("click", () => {
+    const isOpen = primaryNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
 }
 
+const yearNode = document.querySelector("#yearNode");
+const modNode = document.querySelector("#modNode");
 if (yearNode) yearNode.textContent = new Date().getFullYear();
 if (modNode) modNode.textContent = `Last Modified: ${document.lastModified}`;
 
-// 1. localStorage Visitor Message Logic
-const visitBanner = document.querySelector('#visitBanner');
-const visitMessage = document.querySelector('#visitMessage');
-const closeVisitBtn = document.querySelector('#closeVisitBtn');
+// 2. Visitor Tracking with localStorage
+const visitMessage = document.querySelector("#visitMessage");
+const visitorBanner = document.querySelector("#visitorBanner");
+const closeBanner = document.querySelector("#closeBanner");
+
+const STORAGE_KEY = "liraChamberLastVisit";
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+const now = Date.now();
+const lastVisit = Number(localStorage.getItem(STORAGE_KEY));
 
 if (visitMessage) {
-    const msPerDay = 86400000;
-    const now = Date.now();
-    const lastVisit = Number(localStorage.getItem('liraChamberLastVisit'));
-
-    if (!lastVisit) {
-        visitMessage.textContent = 'Welcome! Let us know if you have any questions.';
+  if (!lastVisit) {
+    visitMessage.textContent = "Welcome! Let us know if you have any questions.";
+  } else {
+    const timeDiff = now - lastVisit;
+    if (timeDiff < MS_PER_DAY) {
+      visitMessage.textContent = "Back so soon! Awesome!";
     } else {
-        const diffMs = now - lastVisit;
-        if (diffMs < msPerDay) {
-            visitMessage.textContent = 'Back so soon! Awesome!';
-        } else {
-            const days = Math.floor(diffMs / msPerDay);
-            const dayWord = days === 1 ? 'day' : 'days';
-            visitMessage.textContent = `You last visited ${days} ${dayWord} ago.`;
-        }
+      const daysBetween = Math.floor(timeDiff / MS_PER_DAY);
+      const dayLabel = daysBetween === 1 ? "day" : "days";
+      visitMessage.textContent = `You last visited ${daysBetween} ${dayLabel} ago.`;
     }
-
-    localStorage.setItem('liraChamberLastVisit', now.toString());
+  }
 }
 
-if (closeVisitBtn && visitBanner) {
-    closeVisitBtn.addEventListener('click', () => {
-        visitBanner.style.display = 'none';
-    });
+localStorage.setItem(STORAGE_KEY, now.toString());
+
+if (closeBanner && visitorBanner) {
+  closeBanner.addEventListener("click", () => {
+    visitorBanner.style.display = "none";
+  });
 }
 
-// 2. Render 8 Attraction Cards with Named Grid Areas
-const gridContainer = document.querySelector('#discoverGrid');
-const modal = document.querySelector('#discoverModal');
-const modalTitle = document.querySelector('#modalTitle');
-const modalAddress = document.querySelector('#modalAddress');
-const modalDesc = document.querySelector('#modalDesc');
-const closeModalBtn = document.querySelector('#closeDiscoverModal');
+// 3. Accessible Modal Controls
+const placeModal = document.querySelector("#placeModal");
+const modalTitle = document.querySelector("#modalTitle");
+const modalAddress = document.querySelector("#modalAddress");
+const modalDesc = document.querySelector("#modalDesc");
+const modalHighlights = document.querySelector("#modalHighlights");
+const closeModal = document.querySelector("#closeModal");
 
-if (gridContainer) {
-    attractions.forEach((place, index) => {
-        const card = document.createElement('article');
-        card.classList.add('chamber-card', 'discover-card', `area-${place.id}`);
-
-        // Do not lazy-load the first 2 cards above the fold for faster LCP
-        const loadingAttr = index < 2 ? '' : 'loading="lazy"';
-
-        card.innerHTML = `
-            <h2>${place.name}</h2>
-            <figure>
-                <img src="${place.image}" alt="${place.name}" width="300" height="200" ${loadingAttr}>
-            </figure>
-            <address>${place.address}</address>
-            <p>${place.description}</p>
-            <button type="button" class="toggle-btn learn-btn">Learn More</button>
-        `;
-
-        const btn = card.querySelector('.learn-btn');
-        btn.addEventListener('click', () => {
-            if (modal && modalTitle && modalAddress && modalDesc) {
-                modalTitle.textContent = place.name;
-                modalAddress.textContent = `📍 ${place.address}`;
-                modalDesc.textContent = place.description;
-                modal.showModal();
-            }
-        });
-
-        gridContainer.appendChild(card);
-    });
+if (closeModal && placeModal) {
+  closeModal.addEventListener("click", () => placeModal.close());
+  placeModal.addEventListener("click", (event) => {
+    if (event.target === placeModal) {
+      placeModal.close();
+    }
+  });
 }
 
-if (closeModalBtn && modal) {
-    closeModalBtn.addEventListener('click', () => modal.close());
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.close();
+// 4. Build 8 Interest Cards
+const discoverGrid = document.querySelector("#discoverGrid");
+
+if (discoverGrid) {
+  places.forEach((place, index) => {
+    const card = document.createElement("article");
+    card.className = `place-card area-${index + 1}`;
+
+    const title = document.createElement("h2");
+    title.textContent = place.name;
+
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = place.image;
+    img.alt = `${place.name} in Lira City, Uganda`;
+    img.width = 300;
+    img.height = 200;
+
+    // Eager-load first 2 above-the-fold images; lazy-load the rest
+    if (index >= 2) {
+      img.loading = "lazy";
+    }
+    figure.appendChild(img);
+
+    const address = document.createElement("address");
+    address.textContent = place.address;
+
+    const desc = document.createElement("p");
+    desc.textContent = place.description;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Learn More";
+    btn.setAttribute("aria-label", `Learn more about ${place.name}`);
+    btn.addEventListener("click", () => {
+      modalTitle.textContent = place.name;
+      modalAddress.textContent = place.address;
+      modalDesc.textContent = place.description;
+      modalHighlights.textContent = place.highlights;
+      placeModal.showModal();
     });
+
+    card.append(title, figure, address, desc, btn);
+    discoverGrid.appendChild(card);
+  });
 }

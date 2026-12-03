@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lira Chamber of Commerce - Discover Lira &amp; Lango</title>
-    <meta name="description" content="Explore Lira City demographics, regional attractions, agricultural hubs, and cultural landmarks in Northern Uganda.">
+    <title>Discover Lira - Lira Chamber of Commerce</title>
+    <meta name="description" content="Explore key landmarks, educational hubs, cultural centers, and commercial points of interest in Lira City, Uganda with the Lira Chamber of Commerce.">
     <meta name="author" content="Timothy Ebil">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="images/sykway-logo.webp" type="image/webp">
-    
+
     <!-- Exact Google Fonts Links Required by the Autograder -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    
-    <!-- Open Graph Meta Tags on Your GitHub Pages Domain -->
-    <meta property="og:title" content="Lira Chamber of Commerce - Connecting Enterprise Networks">
-    <meta property="og:description" content="Empowering domestic trade, regional infrastructure development, and localized agricultural coordination hubs.">
-    <meta property="og:image" content="https://github.io/wdd231/chamber/images/sykway-logo.webp">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Discover Lira - Lira Chamber of Commerce">
+    <meta property="og:description" content="Explore key landmarks, cultural centers, and commercial hubs across Lira City, Uganda.">
+    <meta property="og:image" content="https://timothyebil.github.io/wdd231/chamber/images/sykway-logo.webp">
     <meta property="og:url" content="https://timothyebil.github.io/wdd231/chamber/discover.html">
     <meta property="og:type" content="website">
 
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="styles/chamber-small.css">
     <link rel="stylesheet" href="styles/chamber-larger.css">
     <link rel="stylesheet" href="styles/discover.css">
-    
+
     <!-- Module JavaScript -->
     <script type="module" src="scripts/discover.js"></script>
 </head>
@@ -39,56 +39,50 @@
                 <span>Commerce &amp; Infrastructure Advancement</span>
             </div>
         </div>
-        <button id="navToggle" aria-label="Toggle Navigation Options Menu" aria-expanded="false">☰</button>
+        <button id="navToggle" type="button" aria-label="Toggle Navigation Options Menu" aria-expanded="false">☰</button>
         <nav id="primaryNav">
             <a href="index.html">Home</a>
             <a href="directory.html">Directory</a>
             <a href="join.html">Join Us</a>
-            <a href="discover.html" class="active">Discover</a>
+            <a href="discover.html" class="active" aria-current="page">Discover</a>
         </nav>
     </header>
 
-    <main>
-        <h1>Discover Lira &amp; Northern Uganda</h1>
+    <main class="discover-main">
+        <section class="discover-hero">
+            <h1>Discover Lira City &amp; The Lango Sub-Region</h1>
+            <p>Explore the cultural landmarks, academic institutions, and commercial hubs driving growth across Northern Uganda.</p>
+        </section>
 
         <!-- Visitor Tracking Banner (localStorage) -->
-        <aside id="visitBanner" class="visit-banner" aria-live="polite">
+        <aside id="visitorBanner" class="visitor-banner" aria-live="polite">
             <p id="visitMessage"></p>
-            <button type="button" id="closeVisitBtn" class="modal-close-btn" aria-label="Dismiss welcome message">✕</button>
+            <button id="closeBanner" type="button" aria-label="Close visitor message">&times;</button>
         </aside>
 
-        <!-- Regional Demographics & Economic Snapshot -->
-        <section class="chamber-card demographics-bar">
-            <h2>Regional Profile</h2>
-            <div class="stats-row">
-                <div><strong>480,000+</strong><span>Metro &amp; District Population</span></div>
-                <div><strong>#1 Hub</strong><span>Northern Uganda Oilseed &amp; Grain Trade</span></div>
-                <div><strong>3 Highways</strong><span>Direct Links to Kampala, Gulu &amp; Soroti</span></div>
-            </div>
+        <!-- 8 Interest Cards Grid -->
+        <section id="discoverGrid" class="discover-grid" aria-label="Lira Points of Interest">
+            <!-- Populated dynamically via scripts/discover.js -->
         </section>
 
-        <!-- 8 Named Grid-Area Attraction Cards -->
-        <section id="discoverGrid" class="discover-grid" aria-label="Points of Interest">
-            <!-- Dynamically injected from data/discover.mjs -->
-        </section>
-
-        <!-- Reusable Detail Modal for Learn More Buttons -->
-        <dialog id="discoverModal" class="tier-modal">
+        <!-- Accessible Details Modal -->
+        <dialog id="placeModal" class="place-modal" aria-labelledby="modalTitle">
             <div class="modal-header">
-                <h3 id="modalTitle">Location Details</h3>
-                <button type="button" id="closeDiscoverModal" class="modal-close-btn" aria-label="Close modal">✕</button>
+                <h2 id="modalTitle">Location Details</h2>
+                <button id="closeModal" type="button" aria-label="Close modal">&times;</button>
             </div>
-            <p id="modalAddress" class="event-date"></p>
+            <address id="modalAddress"></address>
             <p id="modalDesc"></p>
+            <p id="modalHighlights" class="modal-highlights"></p>
         </dialog>
     </main>
 
     <footer>
-        <div class="footer-contact"> 
+        <div class="footer-contact">
             <h3>Lira Chamber Office Hub</h3>
             <p>Plot 12, Main Street, Lira City, Uganda</p>
             <p>Phone: +256 414 555101 | info@lirachamber.org</p>
-            <p><a href="directory.html">Back to Directory Top</a></p>
+            <p><a href="directory.html">Explore Full Member Directory</a></p>
         </div>
         <div class="footer-dev-meta">
             <p>&copy; <span id="yearNode"></span> | <strong>Timothy Ebil</strong> | Uganda</p>

@@ -1,189 +1,273 @@
-/* ==========================================================================
-   WDD 231 Chamber Portal - Discover Page Named Grid Areas & Effects
-   ========================================================================== */
-
-.visit-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--primary);
-    color: var(--surface);
-    padding: 0.85rem 1.25rem;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
+/* Overflow Protection */
+.discover-main,
+.discover-grid,
+.place-card,
+.discover-hero,
+.visitor-banner {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
-.visit-banner p {
-    margin: 0;
-    font-weight: 700;
+.discover-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: 'Roboto', sans-serif;
 }
 
-/* High-Contrast Close Button (11.5:1 AA Ratio) */
-.modal-close-btn {
-    background: var(--slate);
-    color: var(--primary);
-    border: 0;
-    border-radius: 4px;
-    padding: 0.35rem 0.7rem;
-    font-weight: 700;
-    cursor: pointer;
+/* Hero Banner (High Contrast White Text on Navy) */
+.discover-hero {
+  background-color: #14244b;
+  color: #ffffff;
+  padding: 1.75rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
-.demographics-bar {
-    margin-bottom: 1.5rem;
-    text-align: center;
+.discover-hero h1 {
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
 }
 
-.demographics-bar h2 {
-    color: var(--primary);
-    margin: 0 0 1rem 0;
+.discover-hero p {
+  color: #f1f5f9;
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.5;
 }
 
-.stats-row {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+/* Visitor Tracking Banner */
+.visitor-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: #e8eef9;
+  color: #102040;
+  border-left: 5px solid #14244b;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
 }
 
-.stats-row strong {
-    display: block;
-    font-size: 1.3rem;
-    color: var(--accent);
+.visitor-banner p {
+  margin: 0;
 }
 
-/* --- Small Screens (320px to 640px): Single-Column Named Grid Areas --- */
+.visitor-banner button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #102040;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* Card Component */
+.place-card {
+  background-color: #ffffff;
+  border: 1px solid #d0d7e2;
+  border-radius: 8px;
+  padding: 1.15rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.place-card h2 {
+  font-size: 1.25rem;
+  color: #14244b;
+  margin: 0 0 0.75rem;
+}
+
+.place-card figure {
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #eef2f7;
+}
+
+.place-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.place-card address {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #1f334d;
+  margin-bottom: 0.5rem;
+}
+
+.place-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  margin: 0 0 1rem;
+  flex-grow: 1;
+}
+
+.place-card button {
+  background-color: #14244b;
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s ease;
+}
+
+.place-card button:hover,
+.place-card button:focus-visible {
+  background-color: #233d7b;
+}
+
+.place-card button:focus-visible,
+.visitor-banner button:focus-visible,
+.modal-header button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Named Grid Area Assignments */
+.area-1 { grid-area: card1; }
+.area-2 { grid-area: card2; }
+.area-3 { grid-area: card3; }
+.area-4 { grid-area: card4; }
+.area-5 { grid-area: card5; }
+.area-6 { grid-area: card6; }
+.area-7 { grid-area: card7; }
+.area-8 { grid-area: card8; }
+
+/* LAYOUT 1: SMALL SCREENS (320px to 640px) - Single Column Stack */
 .discover-grid {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: 1fr;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "card1"
+    "card2"
+    "card3"
+    "card4"
+    "card5"
+    "card6"
+    "card7"
+    "card8";
+}
+
+/* LAYOUT 2: MEDIUM SCREENS (641px to 1024px) - Asymmetric Editorial Grid */
+@media (min-width: 641px) {
+  .discover-grid {
+    grid-template-columns: 1fr 1fr;
     grid-template-areas:
-        "card1"
-        "card2"
-        "card3"
-        "card4"
-        "card5"
-        "card6"
-        "card7"
-        "card8";
+      "card1 card1"
+      "card2 card3"
+      "card4 card4"
+      "card5 card6"
+      "card7 card8";
+  }
+
+  /* Hover effect excluded from mobile view */
+  .place-card img {
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+
+  .place-card figure:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.08) contrast(1.05);
+  }
 }
 
-.area-card1, .area-1 { grid-area: card1; }
-.area-card2, .area-2 { grid-area: card2; }
-.area-card3, .area-3 { grid-area: card3; }
-.area-card4, .area-4 { grid-area: card4; }
-.area-card5, .area-5 { grid-area: card5; }
-.area-card6, .area-6 { grid-area: card6; }
-.area-card7, .area-7 { grid-area: card7; }
-.area-card8, .area-8 { grid-area: card8; }
-
-.discover-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+/* LAYOUT 3: LARGE SCREENS (1025px and above) - 4-Column Feature Mosaic */
+@media (min-width: 1025px) {
+  .discover-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "card1 card1 card2 card3"
+      "card4 card5 card6 card6"
+      "card7 card7 card8 card8";
+  }
 }
 
-.discover-card h2 {
-    color: var(--primary);
-    margin: 0;
-    font-size: 1.25rem;
+@media (prefers-reduced-motion: reduce) {
+  .place-card img,
+  .place-card button {
+    transition: none;
+  }
+  .place-card figure:hover img {
+    transform: none;
+  }
 }
 
-.discover-card figure {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 6px;
+/* Accessible Modal Dialog */
+.place-modal {
+  border: none;
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 500px;
+  width: 90%;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
-.discover-card img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    display: block;
-}
-
-.discover-card address {
-    font-style: normal;
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: var(--secondary);
-}
-
-.discover-card p {
-    margin: 0;
-    flex: 1;
-}
-
-.learn-btn {
-    align-self: flex-start;
-    margin: 0;
-}
-
-/* Native Dialog Modal Styling */
-.tier-modal {
-    border: 1px solid var(--slate);
-    border-radius: 8px;
-    padding: 1.5rem;
-    max-width: 450px;
-    width: 90%;
-    background: var(--surface);
-    color: var(--text);
-}
-
-.tier-modal::backdrop {
-    background: var(--primary);
-    opacity: 0.85;
+.place-modal::backdrop {
+  background: rgba(16, 32, 64, 0.7);
 }
 
 .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--slate);
-    padding-bottom: 0.75rem;
-    margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d0d7e2;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.85rem;
 }
 
-.modal-header h3 {
-    margin: 0;
-    color: var(--primary);
+.modal-header h2 {
+  margin: 0;
+  color: #14244b;
+  font-size: 1.35rem;
 }
 
-/* --- Medium Screens (641px to 1024px): Asymmetric Featured Grid Areas --- */
-@media screen and (min-width: 641px) {
-    .stats-row {
-        flex-direction: row;
-        justify-content: space-around;
-    }
-
-    .discover-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-areas:
-            "card1 card1"
-            "card2 card3"
-            "card4 card5"
-            "card6 card6"
-            "card7 card8";
-    }
-
-    /* Desktop/Tablet Image Hover Effect (Disabled on Mobile) */
-    .discover-card img {
-        transition: transform 0.35s ease, filter 0.35s ease;
-    }
-
-    .discover-card figure:hover img {
-        transform: scale(1.06);
-        filter: contrast(1.08) brightness(1.04);
-    }
+.modal-header button {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #14244b;
+  cursor: pointer;
 }
 
-/* --- Large Screens (1025px+): 4-Column Asymmetric Showcase Grid Areas --- */
-@media screen and (min-width: 1025px) {
-    .discover-grid {
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-areas:
-            "card1 card1 card2 card3"
-            "card4 card5 card6 card6"
-            "card7 card7 card8 card8";
-    }
+.place-modal address {
+  font-style: normal;
+  font-weight: 700;
+  color: #1f334d;
+  margin-bottom: 0.75rem;
+}
+
+.place-modal p {
+  margin: 0 0 0.75rem;
+  line-height: 1.55;
+}
+
+.modal-highlights {
+  background-color: #f0f4fa;
+  border-left: 4px solid #14244b;
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #14244b;
 }

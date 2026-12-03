@@ -150,7 +150,7 @@ code {
     margin: 0;
 }
 
-/* Black & White HTML Wireframes */
+/* Wireframes */
 .wireframe-wrapper {
     display: grid;
     grid-template-columns: 1fr;
@@ -158,76 +158,26 @@ code {
     margin-top: 1rem;
 }
 
-.wf-column h3 {
+.wf-column {
+    margin: 0;
+    min-width: 0;
+    text-align: center;
+}
+
+.wf-column figcaption {
     font-family: var(--heading-font);
     color: var(--primary-color);
+    font-weight: 600;
     font-size: 1.05rem;
     margin-bottom: 0.75rem;
-    text-align: center;
 }
 
-.wf-box {
-    background-color: #FFFFFF;
-    color: #000000;
-    border: 2px solid #000000;
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    font-family: monospace;
-    font-size: 0.85rem;
-}
-
-.wf-mobile {
-    max-width: 280px;
+.wf-column img {
+    max-width: 100%;
+    height: auto;
+    display: block;
     margin: 0 auto;
-    width: 100%;
-}
-
-.wf-desktop {
-    width: 100%;
-}
-
-.wf-row {
-    border: 1.5px dashed #000000;
-    padding: 0.65rem;
-    text-align: center;
-    background-color: #FAFAFA;
-}
-
-.wf-row p {
-    margin: 0.25rem 0;
-}
-
-.wf-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-style: solid;
-    background-color: #EFEFEF;
-    font-weight: bold;
-}
-
-.wf-hero {
-    padding: 1.4rem 0.65rem;
-    background-color: #F4F4F4;
-}
-
-.wf-footer {
-    border-style: solid;
-    background-color: #EFEFEF;
-}
-
-.wf-grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.65rem;
-}
-
-.wf-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.65rem;
+    border-radius: 6px;
 }
 
 footer {

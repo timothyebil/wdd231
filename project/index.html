@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lango Crop &amp; Weather Connect | Oyam Climate &amp; Market Hub</title>
+    <meta name="description" content="Real-time weather forecasts, regional crop prices, and cooperative extension services for smallholder farmers in Oyam and Northern Uganda.">
+    <meta name="author" content="Timothy Ebil">
+
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+
+    <!-- Open Graph Social Sharing Metadata -->
+    <meta property="og:title" content="Lango Crop & Weather Connect | Oyam Climate & Market Hub">
+    <meta property="og:description" content="Live Oyam weather forecasts, benchmark crop prices in UGX, and post-harvest storage guides for Northern Uganda farmers.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timothyebil.github.io/wdd231/project/index.html">
+    <meta property="og:image" content="https://timothyebil.github.io/wdd231/project/images/hero-farm.webp">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <!-- Single ES Module Entry Point -->
+    <script type="module" src="scripts/weather.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.svg" alt="Lango Crop &amp; Weather Connect Logo" width="44" height="44">
+                <span>Lango Crop &amp; Weather Connect</span>
+            </a>
+            <button id="menuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+            <nav id="primaryNav">
+                <a href="index.html" class="active">Home</a>
+                <a href="directory.html">Crop Directory</a>
+                <a href="join.html">Join Cooperative</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Smart Climate &amp; Market Intelligence for Lango Farmers</h1>
+                <p>Empowering smallholder growers across Oyam and Northern Uganda with live localized weather forecasts, transparent farm-gate crop prices, and post-harvest storage guidance.</p>
+                <div class="hero-actions">
+                    <a href="directory.html" class="btn btn-primary">Explore Crop Prices</a>
+                    <a href="join.html" class="btn btn-secondary">Join a Cooperative</a>
+                </div>
+            </div>
+            <img src="images/hero-farm.webp" alt="Farmland fields in Oyam District at sunrise" width="800" height="400" loading="lazy" class="hero-img">
+        </section>
+
+        <div class="home-grid">
+            <section class="card weather-card" aria-labelledby="weather-heading">
+                <h2 id="weather-heading">Live Weather: Oyam, Uganda</h2>
+                <div id="currentWeather" class="weather-current">
+                    <p>Fetching live Oyam climate conditions...</p>
+                </div>
+                <h3>3-Day Rainfall &amp; Temperature Outlook</h3>
+                <div id="forecastGrid" class="forecast-grid"></div>
+            </section>
+
+            <section class="card advisory-card">
+                <h2>Seasonal Farming Advisory</h2>
+                <ul class="advisory-list">
+                    <li><strong>Post-Harvest Drying:</strong> Dry simsim and maize on clean tarpaulins before bagging to prevent moisture spoilage and aflatoxins.</li>
+                    <li><strong>Soil Moisture Conservation:</strong> Apply organic mulch around cassava and vegetable plots during warm afternoon spells.</li>
+                    <li><strong>Cooperative Bulk Marketing:</strong> Aggregate shelled soybeans and sunflower at your sub-county collection center for stronger buyer rates.</li>
+                </ul>
+                <p id="visitMessage" class="visit-banner"></p>
+            </section>
+        </div>
+
+        <section class="featured-section">
+            <h2>Top Regional Market Commodities</h2>
+            <div class="featured-grid">
+                <article class="card">
+                    <h3>White Simsim (Nyim Atar)</h3>
+                    <p class="price-tag">UGX 6,200 / kg</p>
+                    <p>High export demand across Lira and Oyam trading centers. Keep moisture below 6% for top-grade pricing.</p>
+                    <a href="directory.html" class="text-link">View Planting Guide →</a>
+                </article>
+                <article class="card">
+                    <h3>Hybrid Sunflower (PAN 7033)</h3>
+                    <p class="price-tag">UGX 2,100 / kg</p>
+                    <p>Strong local oil-mill demand. Harvest once flower backs turn golden-brown and thresh gently.</p>
+                    <a href="directory.html" class="text-link">View Planting Guide →</a>
+                </article>
+                <article class="card">
+                    <h3>Quality Protein Maize (Longe 5)</h3>
+                    <p class="price-tag">UGX 1,450 / kg</p>
+                    <p>Store shelled grain in airtight PICS bags to protect harvests from weevils without chemical dust.</p>
+                    <a href="directory.html" class="text-link">View Planting Guide →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Lango Crop &amp; Weather Connect | Timothy Ebil | Oyam, Uganda</p>
+        <p>
+            <a href="siteplan.html">Site Plan</a> |
+            <a href="attributions.html">Attributions</a> |
+            <a href="https://youtube.com" target="_blank" rel="noopener">Project Video Demo</a> |
+            <span id="lastModified"></span>
+        </p>
+    </footer>
+</body>
+</html>

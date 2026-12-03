@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Directory &amp; Market Prices | Lango Crop &amp; Weather Connect</title>
+    <meta name="description" content="Filterable directory of 15 Northern Uganda crops, farm-gate prices in UGX, maturity timelines, and post-harvest storage guides.">
+    <meta name="author" content="Timothy Ebil">
+
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+
+    <!-- Open Graph Social Sharing Metadata -->
+    <meta property="og:title" content="Crop Directory & Market Prices | Lango Crop & Weather Connect">
+    <meta property="og:description" content="Browse 15 regional crops in Oyam and Lira, check benchmark UGX prices, and open planting & storage guides.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.io/wdd231/project/directory.html">
+    <meta property="og:image" content="https://timothyebil.github.io/wdd231/project/images/hero-farm.webp">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <!-- Single ES Module Entry Point -->
+    <script type="module" src="scripts/directory.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.svg" alt="Lango Crop &amp; Weather Connect Logo" width="44" height="44">
+                <span>Lango Crop &amp; Weather Connect</span>
+            </a>
+            <button id="menuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+            <nav id="primaryNav">
+                <a href="index.html">Home</a>
+                <a href="directory.html" class="active">Crop Directory</a>
+                <a href="join.html">Join Cooperative</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Regional Crop Directory &amp; Market Prices</h1>
+        <p class="lead">Filter 15 regional varieties grown in Oyam and Lira, save crops to your Watchlist, or click any crop for planting and storage instructions.</p>
+
+        <section class="stats-bar" aria-label="Regional Market Summary">
+            <div class="stat-item">
+                <strong>15</strong>
+                <span>Regional Varieties</span>
+            </div>
+            <div class="stat-item">
+                <strong>UGX 8,500</strong>
+                <span>Peak Cash Crop / kg</span>
+            </div>
+            <div class="stat-item">
+                <strong>Oyam &amp; Lira</strong>
+                <span>Active Trading Hubs</span>
+            </div>
+        </section>
+
+        <div class="filter-bar" role="group" aria-label="Filter crops by category">
+            <button class="filter-btn active" data-category="All">All Crops (15)</button>
+            <button class="filter-btn" data-category="Oilseeds">Oilseeds</button>
+            <button class="filter-btn" data-category="Cereals">Cereals</button>
+            <button class="filter-btn" data-category="Legumes">Legumes</button>
+            <button class="filter-btn" data-category="Roots & Tubers">Roots &amp; Tubers</button>
+            <button class="filter-btn" data-category="Saved">★ My Watchlist (<span id="savedCount">0</span>)</button>
+        </div>
+
+        <div id="cropContainer" class="crop-grid">
+            <p>Loading regional crop directory...</p>
+        </div>
+
+        <dialog id="cropModal" class="crop-dialog" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h2 id="modalTitle">Crop Details</h2>
+                <button id="closeModal" class="close-btn" aria-label="Close modal">✖</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+        </dialog>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Lango Crop &amp; Weather Connect | Timothy Ebil | Oyam, Uganda</p>
+        <p>
+            <a href="siteplan.html">Site Plan</a> |
+            <a href="attributions.html">Attributions</a> |
+            <a href="https://youtube.com" target="_blank" rel="noopener">Project Video Demo</a> |
+            <span id="lastModified"></span>
+        </p>
+    </footer>
+</body>
+</html>

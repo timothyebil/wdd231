@@ -1,8 +1,4 @@
-/**
- * ==========================================================================
- * WDD 231 Chamber Portal - Shared Navigation, Footer & Directory Engine
- * ==========================================================================
- */
+
 document.addEventListener("DOMContentLoaded", () => {
     const navToggle = document.getElementById("navToggle");
     const primaryNav = document.getElementById("primaryNav");
@@ -12,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const yearSpan = document.getElementById("yearNode");
     const modParagraph = document.getElementById("modNode");
 
-    // Responsive Navigation Toggle
     if (navToggle && primaryNav) {
         navToggle.addEventListener("click", () => {
             const isOpen = primaryNav.classList.toggle("open");
@@ -21,11 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Dynamic Footer Dates
     if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     if (modParagraph) modParagraph.textContent = `Last Modified: ${document.lastModified}`;
 
-    // Async/Await JSON Fetch
     const dataUrl = "./data/members.json";
 
     async function fetchChamberMembers() {
@@ -44,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Render Member Cards
     function renderDirectory(members) {
         if (!displayContainer) return;
         displayContainer.innerHTML = "";
@@ -74,7 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Grid / List Layout Toggle
     if (viewGridBtn && viewListBtn && displayContainer) {
         viewGridBtn.addEventListener("click", () => {
             displayContainer.classList.remove("list-mode");

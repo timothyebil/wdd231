@@ -35,7 +35,7 @@
 }
 
 .visitor-banner button {
-    background: none;
+    background: var(--member-bg);
     border: 0;
     font-size: 1.4rem;
     color: var(--primary);
@@ -100,16 +100,7 @@
 .discover-grid {
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "card1"
-        "card2"
-        "card3"
-        "card4"
-        "card5"
-        "card6"
-        "card7"
-        "card8";
+    grid-template-areas: "card1" "card2" "card3" "card4" "card5" "card6" "card7" "card8";
 }
 
 @media (min-width: 641px) {

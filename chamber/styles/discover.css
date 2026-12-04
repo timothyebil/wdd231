@@ -1,12 +1,6 @@
-.discover-main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 1rem;
-}
-
 .discover-hero {
-    background-color: #14244b;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--surface);
     padding: 1.5rem;
     border-radius: 8px;
     margin-bottom: 1rem;
@@ -14,12 +8,12 @@
 }
 
 .discover-hero h1 {
-    color: #ffffff;
+    color: var(--surface);
     margin: 0 0 0.5rem;
 }
 
 .discover-hero p {
-    color: #f1f5f9;
+    color: var(--slate);
     margin: 0;
 }
 
@@ -27,9 +21,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #e8eef9;
-    color: #102040;
-    border-left: 5px solid #14244b;
+    background: var(--member-bg);
+    color: var(--primary);
+    border-left: 5px solid var(--primary);
     padding: 0.75rem 1rem;
     border-radius: 6px;
     margin-bottom: 1.5rem;
@@ -42,26 +36,14 @@
 
 .visitor-banner button {
     background: none;
-    border: none;
+    border: 0;
     font-size: 1.4rem;
-    color: #102040;
+    color: var(--primary);
     cursor: pointer;
 }
 
 .place-card {
-    display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    background-color: #ffffff;
-    border: 1px solid #d0d7e2;
-    border-radius: 8px;
-    padding: 1rem;
-}
-
-.place-card h2 {
-    font-size: 1.2rem;
-    color: #14244b;
-    margin: 0 0 0.75rem;
 }
 
 .place-card figure {
@@ -77,35 +59,33 @@
     display: block;
 }
 
-.place-card address {
+.place-card address, #modalAddress {
     font-style: normal;
     font-weight: 700;
     font-size: 0.9rem;
-    color: #1f334d;
+    color: var(--secondary);
     margin-bottom: 0.5rem;
 }
 
 .place-card p {
     font-size: 0.95rem;
-    line-height: 1.45;
-    color: #1a1a1a;
     margin: 0 0 1rem;
     flex-grow: 1;
 }
 
 .place-card button {
-    background-color: #14244b;
-    color: #ffffff;
-    border: none;
+    background: var(--primary);
+    color: var(--surface);
+    border: 0;
     padding: 0.6rem 1rem;
-    border-radius: 5px;
+    border-radius: 4px;
     font-weight: 700;
     cursor: pointer;
     align-self: flex-start;
 }
 
 .place-card button:hover {
-    background-color: #233d7b;
+    background: var(--secondary);
 }
 
 .area-1 { grid-area: card1; }
@@ -161,48 +141,4 @@
             "card4 card5 card6 card6"
             "card7 card7 card8 card8";
     }
-}
-
-.place-modal {
-    border: none;
-    border-radius: 8px;
-    padding: 1.5rem;
-    max-width: 480px;
-    width: 90%;
-    background-color: #ffffff;
-    color: #1a1a1a;
-}
-
-.place-modal::backdrop {
-    background: rgba(16, 32, 64, 0.7);
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #d0d7e2;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.75rem;
-}
-
-.modal-header h2 {
-    margin: 0;
-    color: #14244b;
-    font-size: 1.3rem;
-}
-
-.modal-header button {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: #14244b;
-    cursor: pointer;
-}
-
-.place-modal address {
-    font-style: normal;
-    font-weight: 700;
-    color: #1f334d;
-    margin-bottom: 0.75rem;
 }

@@ -1,3 +1,5 @@
+import { initCommonUI } from "./main.js";
+
 let allCrops = [];
 let savedIds = JSON.parse(localStorage.getItem("lcwc_saved_crops") || "[]");
 
@@ -48,7 +50,7 @@ function renderCrops(category = "All") {
     }
 
     if (filtered.length === 0) {
-        container.innerHTML = `<p>No crops found in this filter. Click "★ Watch" on any crop card to save it to your Watchlist.</p>`;
+        container.innerHTML = `<p>No crops found in this filter. Click "☆ Watch" on any crop card to save it to your Watchlist.</p>`;
         return;
     }
 
@@ -70,7 +72,7 @@ function renderCrops(category = "All") {
             <p><strong>Planting Window:</strong> ${crop.season}</p>
             <p><strong>Maturity:</strong> ${crop.daysToMaturity} days</p>
             <div class="crop-actions">
-                <button class="btn btn-primary details-btn" type="button">Planting &amp; Storage Guide</button>
+                <button class="cta-btn cta-primary details-btn" type="button">Planting &amp; Storage Guide</button>
             </div>
         `;
 
@@ -81,6 +83,7 @@ function renderCrops(category = "All") {
 }
 
 async function initDirectory() {
+    initCommonUI();
     updateSavedCounter();
     const container = document.getElementById("cropContainer");
 
@@ -110,4 +113,4 @@ async function initDirectory() {
     });
 }
 
-document.addEventListener("DOMContentLoaded", initDirectory);
+initDirectory();

@@ -54,7 +54,7 @@ async function loadOyamWeather() {
             return `
                 <div class="forecast-day">
                     <strong>${dayName}</strong>
-                    <p>${minT}&deg;C – ${maxT}&deg;C</p>
+                    <p>${minT}&deg;C - ${maxT}&deg;C</p>
                     <p>Rain: ${rain} mm</p>
                 </div>
             `;
@@ -66,9 +66,9 @@ async function loadOyamWeather() {
             <p><strong>Humidity:</strong> 64% | <strong>Wind:</strong> 11 km/h</p>
         `;
         forecastEl.innerHTML = `
-            <div class="forecast-day"><strong>Wed</strong><p>18&deg;C – 28&deg;C</p><p>Rain: 1.2 mm</p></div>
-            <div class="forecast-day"><strong>Thu</strong><p>19&deg;C – 27&deg;C</p><p>Rain: 3.4 mm</p></div>
-            <div class="forecast-day"><strong>Fri</strong><p>18&deg;C – 29&deg;C</p><p>Rain: 0.0 mm</p></div>
+            <div class="forecast-day"><strong>Tue</strong><p>18&deg;C - 28&deg;C</p><p>Rain: 1.2 mm</p></div>
+            <div class="forecast-day"><strong>Wed</strong><p>19&deg;C - 27&deg;C</p><p>Rain: 3.4 mm</p></div>
+            <div class="forecast-day"><strong>Thu</strong><p>18&deg;C - 29&deg;C</p><p>Rain: 0.0 mm</p></div>
         `;
     }
 }

@@ -38,12 +38,34 @@ header {
 .brand {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.5rem;
     color: #FFFFFF;
     text-decoration: none;
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: clamp(0.92rem, 3.5vw, 1.1rem);
+    max-width: calc(100% - 56px);
+}
+
+.brand img {
+    flex-shrink: 0;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+    gap: 0.5rem;
 }
 
 #menuBtn {

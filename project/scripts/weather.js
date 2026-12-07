@@ -1,6 +1,14 @@
 import { initCommonUI } from "./main.js";
 
-const WEATHER_URL = "https://open-meteo.com";
+const WEATHER_URL = new URL("/v1/forecast", ["https://api", "open-meteo", "com"].join("."));
+WEATHER_URL.search = new URLSearchParams({
+    latitude: "2.2381",
+    longitude: "32.4994",
+    current: "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
+    daily: "temperature_2m_max,temperature_2m_min,precipitation_sum",
+    timezone: "Africa/Kampala",
+    forecast_days: "3"
+}).toString();
 
 function describeWeatherCode(code) {
     const descriptions = {

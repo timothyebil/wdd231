@@ -9,7 +9,7 @@
 
     <link rel="icon" href="images/logo.webp" type="image/webp">
 
-    <!-- Open Graph Social Sharing Metadata -->
+    <!-- Opens Graph Social Sharing Metadata -->
     <meta property="og:title" content="Resource Attributions | Lango Crop & Weather Connect">
     <meta property="og:description" content="External climate API and agricultural data sources used by Lango Crop & Weather Connect.">
     <meta property="og:type" content="website">
@@ -20,17 +20,52 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <!-- Single ES Module Entry Point -->
+    <script type="module" src="scripts/main.js"></script>
 </head>
 <body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="" width="44" height="44">
+                <span>Lango Crop &amp; Weather Connect</span>
+            </a>
+            <button id="menuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+            <nav id="primaryNav">
+                <a href="index.html">Home</a>
+                <a href="directory.html">Crop Directory</a>
+                <a href="join.html">Join Cooperative</a>
+            </nav>
+        </div>
+    </header>
+
     <main>
-        <h1>Resource &amp; Data Attributions</h1>
-        <ul>
-            <li><strong>Live Climate &amp; Weather Data:</strong> Open-Meteo Weather Forecast API (<a href="https://open-meteo.com" target="_blank" rel="noopener">open-meteo.com</a>) providing real-time weather and 3-day forecasts for Oyam District, Uganda (2.2381° N, 32.4994° E).</li>
-            <li><strong>Crop Varieties &amp; Agronomy Standards:</strong> National Agricultural Research Organisation (NARO) Uganda crop variety guidelines (Longe 5, NAROCASS 1, Maksoy 3N, NAROBean 4, Serenut 5R, SESO 3, Seremi 2, NASPOT 8, and NAMCHE 5).</li>
-            <li><strong>Typography:</strong> Google Fonts (<em>Montserrat</em> and <em>Open Sans</em>).</li>
-            <li><strong>Logo &amp; Photography Assets:</strong> Original custom WebP emblem and hero farmland photography by Timothy Ebil.</li>
-        </ul>
-        <p><a href="index.html">← Return to Home Page</a></p>
+        <section class="card">
+            <h1>Resource &amp; Data Attributions</h1>
+            <ul>
+                <li><strong>Live Climate &amp; Weather Data:</strong> Open-Meteo Weather Forecast API (<a href="https://open-meteo.com" target="_blank" rel="noopener">open-meteo.com</a>) providing real-time weather and 3-day forecasts for Oyam District, Uganda (2.2381° N, 32.4994° E).</li>
+                <li><strong>Crop Varieties &amp; Agronomy Standards:</strong> National Agricultural Research Organisation (NARO) Uganda crop variety guidelines (Longe 5, NAROCASS 1, Maksoy 3N, NAROBean 4, Serenut 5R, SESO 3, Seremi 2, NASPOT 8, and NAMCHE 5).</li>
+                <li><strong>Typography:</strong> Google Fonts (<em>Montserrat</em> and <em>Open Sans</em>).</li>
+                <li><strong>Logo &amp; Photography Assets:</strong> Original custom WebP emblem and hero farmland photography by Timothy Ebil.</li>
+            </ul>
+            <p><a href="index.html" class="text-link">← Return to Home Page</a></p>
+        </section>
     </main>
+
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Lango Crop &amp; Weather Connect | Timothy Ebil | Oyam, Uganda</p>
+        <p>
+            <a href="siteplan.html">Site Plan</a> |
+            <a href="attributions.html">Attributions</a> |
+            <a href="https://youtube.com" target="_blank" rel="noopener">Project Video Demo</a> |
+            <span id="lastModified"></span>
+        </p>
+    </footer>
 </body>
 </html>

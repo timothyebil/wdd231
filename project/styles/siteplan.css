@@ -5,6 +5,10 @@
     --card-bg: #FFFFFF;
     --text-color: #1F2937;
     --border-color: #D1D5DB;
+    --surface-tint: #EEF2EE;
+    --light-text: #F3F4F6;
+    --dark-text: #111827;
+    --accent-link: #FDE68A;
     --heading-font: 'Montserrat', sans-serif;
     --body-font: 'Open Sans', sans-serif;
 }
@@ -24,22 +28,41 @@ body {
 
 header {
     background-color: var(--primary-color);
-    color: #FFFFFF;
+    color: var(--card-bg);
     text-align: center;
-    padding: 2rem 1rem;
+    padding: 1.5rem 1rem;
     border-bottom: 5px solid var(--secondary-color);
 }
 
-header h1 {
+.subtitle {
+    margin: 0 0 0.85rem 0;
     font-family: var(--heading-font);
-    margin: 0 0 0.5rem 0;
-    font-size: 1.85rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--light-text);
 }
 
-.subtitle {
-    margin: 0;
-    font-size: 1rem;
-    color: #F3F4F6;
+.plan-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.plan-nav a {
+    color: var(--accent-link);
+    text-decoration: none;
+    font-family: var(--heading-font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 4px;
+}
+
+.plan-nav a:hover {
+    background-color: var(--secondary-color);
+    color: var(--dark-text);
 }
 
 main {
@@ -50,13 +73,19 @@ main {
     gap: 1.5rem;
 }
 
+main h1 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.85rem;
+}
+
 .plan-card {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-left: 5px solid var(--primary-color);
     border-radius: 6px;
     padding: 1.5rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .plan-card h2 {
@@ -69,7 +98,7 @@ main {
 }
 
 code {
-    background-color: #EEF2EE;
+    background-color: var(--surface-tint);
     padding: 0.15rem 0.4rem;
     border-radius: 4px;
     font-size: 0.9rem;
@@ -96,38 +125,38 @@ code {
 }
 
 .primary-swatch {
-    background-color: #1B4332;
-    color: #FFFFFF;
+    background-color: var(--primary-color);
+    color: var(--card-bg);
 }
 
 .primary-swatch code {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
+    background-color: var(--text-color);
+    color: var(--card-bg);
 }
 
 .secondary-swatch {
-    background-color: #D97706;
-    color: #111827;
+    background-color: var(--secondary-color);
+    color: var(--dark-text);
 }
 
 .secondary-swatch code {
-    background-color: rgba(255, 255, 255, 0.45);
-    color: #111827;
+    background-color: var(--bg-color);
+    color: var(--dark-text);
 }
 
 .bg-swatch {
-    background-color: #F9FAF8;
-    color: #1F2937;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 .text-swatch {
-    background-color: #1F2937;
-    color: #FFFFFF;
+    background-color: var(--text-color);
+    color: var(--card-bg);
 }
 
 .text-swatch code {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
+    background-color: var(--primary-color);
+    color: var(--card-bg);
 }
 
 /* Typography Demos */
@@ -182,7 +211,7 @@ code {
 
 footer {
     background-color: var(--primary-color);
-    color: #FFFFFF;
+    color: var(--card-bg);
     text-align: center;
     padding: 1.25rem 1rem;
     margin-top: 2rem;
@@ -190,7 +219,7 @@ footer {
 }
 
 footer a {
-    color: #FDE68A;
+    color: var(--accent-link);
     font-weight: 600;
 }
 
